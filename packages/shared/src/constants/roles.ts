@@ -74,3 +74,31 @@ export const ROLE_METADATA: Record<UserRole, RoleMetadata> = {
       'Manage admin accounts, RBAC policies, security settings, and platform operations.',
   },
 };
+
+export const PERMISSION_CODES = {
+  PLATFORM_HEALTH_READ: 'platform.health.read',
+  PLATFORM_SETTINGS_READ: 'platform.settings.read',
+  PLATFORM_SETTINGS_WRITE: 'platform.settings.write',
+  CATALOG_PUBLIC_READ: 'catalog.public.read',
+  CUSTOMER_PROFILE_MANAGE: 'customer.profile.manage',
+  CUSTOMER_SELLER_APPLY: 'customer.seller.apply',
+  SELLER_SHOP_MANAGE: 'seller.shop.manage',
+  DELIVERY_SHIPMENT_UPDATE: 'delivery.shipment.update',
+  SUPPORT_TICKET_MANAGE: 'support.ticket.manage',
+  ADMIN_USERS_READ: 'admin.users.read',
+  ADMIN_USERS_MANAGE: 'admin.users.manage',
+  ADMIN_SELLERS_REVIEW: 'admin.sellers.review',
+  ADMIN_INVITATIONS_MANAGE: 'admin.invitations.manage',
+  ADMIN_AUDIT_READ: 'admin.audit.read',
+} as const;
+
+export type PermissionCode = (typeof PERMISSION_CODES)[keyof typeof PERMISSION_CODES];
+
+export const INVITABLE_STAFF_ROLES = [
+  'ADMIN',
+  'SUPPORT_AGENT',
+  'DELIVERY_STAFF',
+  'SUPER_ADMIN',
+] as const;
+
+export type InvitableStaffRole = (typeof INVITABLE_STAFF_ROLES)[number];
