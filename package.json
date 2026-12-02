@@ -1,0 +1,43 @@
+{
+  "name": "multi-vendor-ecommerce",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-Vendor E-Commerce System built with React, TypeScript, Tailwind CSS, Express, MySQL, and Prisma",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "npm run dev --workspace=@ecommerce/api",
+    "dev:web": "npm run dev --workspace=@ecommerce/web",
+    "build": "npm run build --workspace=@ecommerce/shared && npm run build --workspace=@ecommerce/api && npm run build --workspace=@ecommerce/web",
+    "typecheck": "npm run build --workspace=@ecommerce/shared && npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,cjs,json,md,css,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,cjs,json,md,css,yml,yaml}\"",
+    "test": "npm run test --workspace=@ecommerce/shared && npm run test --workspace=@ecommerce/api && npm run test --workspace=@ecommerce/web",
+    "db:generate": "prisma generate --schema=prisma/schema.prisma",
+    "db:migrate": "prisma migrate dev --schema=prisma/schema.prisma",
+    "db:migrate:deploy": "prisma migrate deploy --schema=prisma/schema.prisma",
+    "db:seed": "npm run db:seed --workspace=@ecommerce/api"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "@types/node": "^22.13.4",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.21.0",
+    "eslint-config-prettier": "^10.0.1",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^16.0.0",
+    "prettier": "^3.5.1",
+    "prisma": "^6.4.1",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.24.1"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}
