@@ -11,8 +11,17 @@ const LEVEL_PRIORITY: Record<LogLevel, number> = {
 
 const SENSITIVE_KEYS = new Set([
   'password',
+  'newPassword',
+  'currentPassword',
+  'passwordHash',
   'token',
+  'refreshToken',
+  'accessToken',
+  'mfaChallengeToken',
+  'mfaSecret',
+  'mfaSecretEncrypted',
   'secret',
+  'code',
   'authorization',
   'cookie',
   'databaseUrl',
