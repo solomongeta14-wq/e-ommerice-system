@@ -50,7 +50,8 @@ export const ROLE_METADATA: Record<UserRole, RoleMetadata> = {
     code: 'DELIVERY_STAFF',
     label: 'Delivery Staff',
     routeGroup: 'delivery',
-    description: 'View assigned shipments, update delivery milestones, and capture proof of delivery.',
+    description:
+      'View assigned shipments, update delivery milestones, and capture proof of delivery.',
   },
   SUPPORT_AGENT: {
     code: 'SUPPORT_AGENT',
@@ -62,12 +63,14 @@ export const ROLE_METADATA: Record<UserRole, RoleMetadata> = {
     code: 'ADMIN',
     label: 'Administrator',
     routeGroup: 'admin',
-    description: 'Moderate sellers and products, manage categories, monitor orders, and inspect reports.',
+    description:
+      'Moderate sellers and products, manage categories, monitor orders, and inspect reports.',
   },
   SUPER_ADMIN: {
     code: 'SUPER_ADMIN',
     label: 'Super Administrator',
     routeGroup: 'admin',
-    description: 'Manage admin accounts, RBAC policies, security settings, and platform operations.',
+    description:
+      'Manage admin accounts, RBAC policies, security settings, and platform operations.',
   },
 };

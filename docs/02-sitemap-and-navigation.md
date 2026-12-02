@@ -4,13 +4,13 @@
 
 All frontend routes are partitioned into five explicit route groups with dedicated layouts and future RBAC guards:
 
-| Route Group | Base Prefix | Allowed Roles | Layout Shell |
-| :--- | :--- | :--- | :--- |
-| Public Storefront | `/` | `GUEST`, all authenticated roles | `PublicLayout` (Top nav, search bar, category strip, footer) |
-| Customer Portal | `/customer/*` | `CUSTOMER` (and elevated staff testing) | `CustomerLayout` (Account sidebar + storefront header) |
-| Seller Center | `/seller/*` | `SELLER` | `SellerLayout` (Shop switcher, sidebar nav, KPI header) |
-| Delivery Portal | `/delivery/*` | `DELIVERY_STAFF` | `DeliveryLayout` (Mobile-first task bar, route queue) |
-| Admin Console | `/admin/*` | `ADMIN`, `SUPER_ADMIN`, `SUPPORT_AGENT` | `AdminLayout` (Compact governance sidebar + audit header) |
+| Route Group       | Base Prefix   | Allowed Roles                           | Layout Shell                                                 |
+| :---------------- | :------------ | :-------------------------------------- | :----------------------------------------------------------- |
+| Public Storefront | `/`           | `GUEST`, all authenticated roles        | `PublicLayout` (Top nav, search bar, category strip, footer) |
+| Customer Portal   | `/customer/*` | `CUSTOMER` (and elevated staff testing) | `CustomerLayout` (Account sidebar + storefront header)       |
+| Seller Center     | `/seller/*`   | `SELLER`                                | `SellerLayout` (Shop switcher, sidebar nav, KPI header)      |
+| Delivery Portal   | `/delivery/*` | `DELIVERY_STAFF`                        | `DeliveryLayout` (Mobile-first task bar, route queue)        |
+| Admin Console     | `/admin/*`    | `ADMIN`, `SUPER_ADMIN`, `SUPPORT_AGENT` | `AdminLayout` (Compact governance sidebar + audit header)    |
 
 ## 2. Sitemap Overview
 

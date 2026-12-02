@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  formatEtb,
-  minorUnitsToDecimalString,
-  parseDecimalToMinorUnits,
-} from './currency.js';
+import { formatEtb, minorUnitsToDecimalString, parseDecimalToMinorUnits } from './currency.js';
 
 describe('ETB decimal-safe currency helpers', () => {
   it('parses decimal strings to minor units without floating-point drift', () => {

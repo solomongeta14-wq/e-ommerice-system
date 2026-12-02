@@ -15,7 +15,10 @@ export class ApiClientError extends Error {
   }
 }
 
-export async function apiRequest<T>(path: string, init?: RequestInit): Promise<ApiSuccessResponse<T>> {
+export async function apiRequest<T>(
+  path: string,
+  init?: RequestInit,
+): Promise<ApiSuccessResponse<T>> {
   const url = `${webEnv.apiBaseUrl}${path.startsWith('/') ? path : `/${path}`}`;
   const response = await fetch(url, {
     headers: {

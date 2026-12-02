@@ -16,7 +16,10 @@ export const openApiSpec = {
   ],
   tags: [
     { name: 'Health', description: 'Service and MySQL database connectivity verification' },
-    { name: 'Foundation', description: 'Public platform settings, module registry, and role metadata' },
+    {
+      name: 'Foundation',
+      description: 'Public platform settings, module registry, and role metadata',
+    },
   ],
   paths: {
     '/health': {

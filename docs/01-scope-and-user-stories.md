@@ -6,15 +6,15 @@ Build a production-oriented **Multi-Vendor E-Commerce System** where multiple ap
 
 ## 2. User Roles
 
-| Role | Code | Primary Responsibilities |
-| :--- | :--- | :--- |
-| Guest | `GUEST` | Browse public products, categories, and shops; register or sign in to order |
-| Customer | `CUSTOMER` | Manage profile & addresses, cart, wishlist, checkout, orders, reviews, support, returns |
-| Seller | `SELLER` | Apply for onboarding, manage shop profile, products, variants, stock, seller orders, reports |
-| Delivery Staff | `DELIVERY_STAFF` | View assigned deliveries, update delivery milestones, capture proof of delivery |
-| Support Agent | `SUPPORT_AGENT` | Handle support tickets, disputes, and return requests within assigned permissions |
-| Administrator | `ADMIN` | Moderate sellers and products, manage categories/brands, monitor orders, view reports & audit logs |
-| Super Administrator | `SUPER_ADMIN` | Manage admin accounts, RBAC policies, security settings, and high-risk platform operations |
+| Role                | Code             | Primary Responsibilities                                                                           |
+| :------------------ | :--------------- | :------------------------------------------------------------------------------------------------- |
+| Guest               | `GUEST`          | Browse public products, categories, and shops; register or sign in to order                        |
+| Customer            | `CUSTOMER`       | Manage profile & addresses, cart, wishlist, checkout, orders, reviews, support, returns            |
+| Seller              | `SELLER`         | Apply for onboarding, manage shop profile, products, variants, stock, seller orders, reports       |
+| Delivery Staff      | `DELIVERY_STAFF` | View assigned deliveries, update delivery milestones, capture proof of delivery                    |
+| Support Agent       | `SUPPORT_AGENT`  | Handle support tickets, disputes, and return requests within assigned permissions                  |
+| Administrator       | `ADMIN`          | Moderate sellers and products, manage categories/brands, monitor orders, view reports & audit logs |
+| Super Administrator | `SUPER_ADMIN`    | Manage admin accounts, RBAC policies, security settings, and high-risk platform operations         |
 
 ## 3. Core Business Rules
 

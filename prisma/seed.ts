@@ -16,17 +16,20 @@ const SEED_ROLES = [
   {
     code: 'DELIVERY_STAFF',
     name: 'Delivery Staff',
-    description: 'View assigned shipments, update delivery milestones, and record proof of delivery.',
+    description:
+      'View assigned shipments, update delivery milestones, and record proof of delivery.',
   },
   {
     code: 'SUPPORT_AGENT',
     name: 'Support Agent',
-    description: 'Handle support tickets, disputes, and return requests within assigned permissions.',
+    description:
+      'Handle support tickets, disputes, and return requests within assigned permissions.',
   },
   {
     code: 'ADMIN',
     name: 'Administrator',
-    description: 'Moderate sellers and products, manage categories, monitor orders, and view reports.',
+    description:
+      'Moderate sellers and products, manage categories, monitor orders, and view reports.',
   },
   {
     code: 'SUPER_ADMIN',
@@ -36,13 +39,29 @@ const SEED_ROLES = [
 ] as const;
 
 const SEED_PERMISSIONS = [
-  { code: 'platform.health.read', module: 'foundation', description: 'View platform health status' },
+  {
+    code: 'platform.health.read',
+    module: 'foundation',
+    description: 'View platform health status',
+  },
   { code: 'platform.settings.read', module: 'foundation', description: 'Read platform settings' },
   { code: 'platform.settings.write', module: 'admin', description: 'Update platform settings' },
-  { code: 'catalog.public.read', module: 'catalog', description: 'Browse public products and shops' },
+  {
+    code: 'catalog.public.read',
+    module: 'catalog',
+    description: 'Browse public products and shops',
+  },
   { code: 'seller.shop.manage', module: 'seller', description: 'Manage own shop and products' },
-  { code: 'delivery.shipment.update', module: 'delivery', description: 'Update assigned delivery milestones' },
-  { code: 'admin.audit.read', module: 'admin', description: 'Inspect immutable platform audit logs' },
+  {
+    code: 'delivery.shipment.update',
+    module: 'delivery',
+    description: 'Update assigned delivery milestones',
+  },
+  {
+    code: 'admin.audit.read',
+    module: 'admin',
+    description: 'Inspect immutable platform audit logs',
+  },
 ] as const;
 
 const SEED_SETTINGS = [

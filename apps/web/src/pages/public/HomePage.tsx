@@ -88,7 +88,9 @@ export function HomePage() {
     {
       key: 'moduleNumber',
       header: 'Module',
-      render: (row) => <span className="font-mono font-semibold text-slate-900">M{row.moduleNumber}</span>,
+      render: (row) => (
+        <span className="font-mono font-semibold text-slate-900">M{row.moduleNumber}</span>
+      ),
     },
     {
       key: 'name',
@@ -98,7 +100,9 @@ export function HomePage() {
     {
       key: 'routePrefix',
       header: 'API Prefix',
-      render: (row) => <code className="rounded bg-slate-100 px-2 py-0.5 text-xs">{row.routePrefix}</code>,
+      render: (row) => (
+        <code className="rounded bg-slate-100 px-2 py-0.5 text-xs">{row.routePrefix}</code>
+      ),
     },
     {
       key: 'status',
@@ -153,7 +157,9 @@ export function HomePage() {
 
       <section aria-label="Live platform telemetry" className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-slate-900">Live System Health &amp; Defaults</h2>
+          <h2 className="text-lg font-semibold text-slate-900">
+            Live System Health &amp; Defaults
+          </h2>
           <Button variant="outline" size="sm" onClick={() => void loadFoundationTelemetry()}>
             Refresh Health
           </Button>
@@ -276,7 +282,9 @@ export function HomePage() {
       <Modal
         isOpen={Boolean(selectedModule)}
         onClose={() => setSelectedModule(null)}
-        title={selectedModule ? `Module ${selectedModule.moduleNumber}: ${selectedModule.name}` : ''}
+        title={
+          selectedModule ? `Module ${selectedModule.moduleNumber}: ${selectedModule.name}` : ''
+        }
         description="Registered API surface and module lifecycle metadata"
         footer={
           <Button variant="secondary" onClick={() => setSelectedModule(null)}>

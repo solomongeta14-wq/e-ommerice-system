@@ -29,7 +29,8 @@ export function createApp(): Express {
       standardHeaders: true,
       legacyHeaders: false,
       handler: (_req, res) => {
-        const requestId = typeof res.locals.requestId === 'string' ? res.locals.requestId : 'unknown';
+        const requestId =
+          typeof res.locals.requestId === 'string' ? res.locals.requestId : 'unknown';
         res.status(HTTP_STATUS.TOO_MANY_REQUESTS).json({
           success: false,
           error: {

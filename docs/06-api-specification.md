@@ -57,6 +57,7 @@
 Verifies API process health and MySQL database connectivity via Prisma without exposing secrets.
 
 **200 OK (Healthy)**
+
 ```json
 {
   "success": true,
@@ -79,6 +80,7 @@ Verifies API process health and MySQL database connectivity via Prisma without e
 ```
 
 **503 Service Unavailable (Degraded / DB Down)**
+
 ```json
 {
   "success": false,
@@ -99,16 +101,16 @@ Serves the machine-readable OpenAPI 3.1 specification and interactive Swagger UI
 
 ## 5. Planned Module Endpoints (M02–M18)
 
-| Module | Prefix | Key Operations |
-| :--- | :--- | :--- |
-| M02 | `/api/v1/auth`, `/api/v1/users` | Register, login, refresh, logout, email verification, RBAC |
-| M03 | `/api/v1/admin` | Platform settings, seller moderation, user governance, audit logs |
-| M04 | `/api/v1/sellers`, `/api/v1/shops` | Seller application, KYC, shop profile |
-| M05 | `/api/v1/categories`, `/api/v1/brands`, `/api/v1/products` | Catalog CRUD, variants, image metadata |
-| M06 | `/api/v1/storefront` | Faceted search, product details, shop storefront |
-| M07 | `/api/v1/cart`, `/api/v1/wishlist` | Persistent cart & wishlist |
-| M08 | `/api/v1/orders`, `/api/v1/seller/orders` | Checkout, multi-vendor splitting, order tracking |
-| M09 | `/api/v1/payments` | Payment initialization, webhook verification, reconciliation |
-| M10 | `/api/v1/inventory` | Stock reservations, movements, low-stock alerts |
-| M11 | `/api/v1/deliveries` | Courier assignments, milestones, proof of delivery |
-| M12–M17 | `/api/v1/profile`, `/reviews`, `/promotions`, `/returns`, `/notifications`, `/support`, `/reports` | Account, engagement, care, and analytics |
+| Module  | Prefix                                                                                             | Key Operations                                                    |
+| :------ | :------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------- |
+| M02     | `/api/v1/auth`, `/api/v1/users`                                                                    | Register, login, refresh, logout, email verification, RBAC        |
+| M03     | `/api/v1/admin`                                                                                    | Platform settings, seller moderation, user governance, audit logs |
+| M04     | `/api/v1/sellers`, `/api/v1/shops`                                                                 | Seller application, KYC, shop profile                             |
+| M05     | `/api/v1/categories`, `/api/v1/brands`, `/api/v1/products`                                         | Catalog CRUD, variants, image metadata                            |
+| M06     | `/api/v1/storefront`                                                                               | Faceted search, product details, shop storefront                  |
+| M07     | `/api/v1/cart`, `/api/v1/wishlist`                                                                 | Persistent cart & wishlist                                        |
+| M08     | `/api/v1/orders`, `/api/v1/seller/orders`                                                          | Checkout, multi-vendor splitting, order tracking                  |
+| M09     | `/api/v1/payments`                                                                                 | Payment initialization, webhook verification, reconciliation      |
+| M10     | `/api/v1/inventory`                                                                                | Stock reservations, movements, low-stock alerts                   |
+| M11     | `/api/v1/deliveries`                                                                               | Courier assignments, milestones, proof of delivery                |
+| M12–M17 | `/api/v1/profile`, `/reviews`, `/promotions`, `/returns`, `/notifications`, `/support`, `/reports` | Account, engagement, care, and analytics                          |

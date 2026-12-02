@@ -7,11 +7,7 @@ dotenv.config();
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().min(1).max(65535).default(4000),
-  API_PREFIX: z
-    .string()
-    .trim()
-    .startsWith('/')
-    .default('/api/v1'),
+  API_PREFIX: z.string().trim().startsWith('/').default('/api/v1'),
   SERVICE_NAME: z.string().trim().min(1).default('ecommerce-api'),
   APP_VERSION: z.string().trim().min(1).default('1.0.0'),
   CORS_ORIGIN: z.string().trim().default('http://localhost:5173'),

@@ -1,7 +1,4 @@
-import {
-  foundationRepository,
-  type FoundationRepository,
-} from './foundation.repository.js';
+import { foundationRepository, type FoundationRepository } from './foundation.repository.js';
 
 export class FoundationService {
   constructor(private readonly repository: FoundationRepository = foundationRepository) {}

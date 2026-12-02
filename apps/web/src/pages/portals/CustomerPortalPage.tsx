@@ -44,7 +44,13 @@ export function CustomerOverviewPage() {
   );
 }
 
-export function CustomerSectionPage({ title, description }: { title: string; description: string }) {
+export function CustomerSectionPage({
+  title,
+  description,
+}: {
+  title: string;
+  description: string;
+}) {
   return (
     <Card title={title} description={description}>
       <EmptyState

@@ -8,9 +8,7 @@ describe('API v1 foundation endpoints', () => {
   const app = createApp();
 
   it('echoes or generates X-Request-Id and serves OpenAPI spec', async () => {
-    const res = await request(app)
-      .get('/api/v1/openapi.json')
-      .set('X-Request-Id', 'req-test-1234');
+    const res = await request(app).get('/api/v1/openapi.json').set('X-Request-Id', 'req-test-1234');
 
     expect(res.status).toBe(200);
     expect(res.headers['x-request-id']).toBe('req-test-1234');

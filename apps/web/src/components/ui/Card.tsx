@@ -10,9 +10,7 @@ export interface CardProps {
 
 export function Card({ title, description, action, children, className = '' }: CardProps) {
   return (
-    <section
-      className={`rounded-xl border border-slate-200 bg-white p-5 shadow-xs ${className}`}
-    >
+    <section className={`rounded-xl border border-slate-200 bg-white p-5 shadow-xs ${className}`}>
       {(title || description || action) && (
         <header className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>

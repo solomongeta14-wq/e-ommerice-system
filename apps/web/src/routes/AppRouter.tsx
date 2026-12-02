@@ -44,10 +44,27 @@ export function AppRouter() {
               roleLabel="CUSTOMER"
               roleTone="info"
               navItems={[
-                { to: '/customer', label: 'Overview', icon: <Home className="h-4 w-4" />, end: true },
-                { to: '/customer/orders', label: 'My Orders', icon: <ShoppingBag className="h-4 w-4" /> },
-                { to: '/customer/wishlist', label: 'Wishlist', icon: <Heart className="h-4 w-4" /> },
-                { to: '/customer/addresses', label: 'Addresses', icon: <MapPin className="h-4 w-4" /> },
+                {
+                  to: '/customer',
+                  label: 'Overview',
+                  icon: <Home className="h-4 w-4" />,
+                  end: true,
+                },
+                {
+                  to: '/customer/orders',
+                  label: 'My Orders',
+                  icon: <ShoppingBag className="h-4 w-4" />,
+                },
+                {
+                  to: '/customer/wishlist',
+                  label: 'Wishlist',
+                  icon: <Heart className="h-4 w-4" />,
+                },
+                {
+                  to: '/customer/addresses',
+                  label: 'Addresses',
+                  icon: <MapPin className="h-4 w-4" />,
+                },
               ]}
             />
           }
@@ -55,7 +72,9 @@ export function AppRouter() {
           <Route index element={<CustomerOverviewPage />} />
           <Route
             path="orders"
-            element={<CustomerSectionPage title="My Orders" description="Order history & tracking" />}
+            element={
+              <CustomerSectionPage title="My Orders" description="Order history & tracking" />
+            }
           />
           <Route
             path="wishlist"
@@ -63,7 +82,9 @@ export function AppRouter() {
           />
           <Route
             path="addresses"
-            element={<CustomerSectionPage title="Addresses" description="Saved delivery locations" />}
+            element={
+              <CustomerSectionPage title="Addresses" description="Saved delivery locations" />
+            }
           />
         </Route>
 
@@ -76,11 +97,24 @@ export function AppRouter() {
               roleLabel="SELLER"
               roleTone="success"
               navItems={[
-                { to: '/seller', label: 'Dashboard', icon: <Home className="h-4 w-4" />, end: true },
+                {
+                  to: '/seller',
+                  label: 'Dashboard',
+                  icon: <Home className="h-4 w-4" />,
+                  end: true,
+                },
                 { to: '/seller/shop', label: 'Shop Profile', icon: <Store className="h-4 w-4" /> },
-                { to: '/seller/products', label: 'Products', icon: <Package className="h-4 w-4" /> },
+                {
+                  to: '/seller/products',
+                  label: 'Products',
+                  icon: <Package className="h-4 w-4" />,
+                },
                 { to: '/seller/inventory', label: 'Inventory', icon: <Box className="h-4 w-4" /> },
-                { to: '/seller/orders', label: 'Seller Orders', icon: <ClipboardList className="h-4 w-4" /> },
+                {
+                  to: '/seller/orders',
+                  label: 'Seller Orders',
+                  icon: <ClipboardList className="h-4 w-4" />,
+                },
               ]}
             />
           }
@@ -113,8 +147,17 @@ export function AppRouter() {
               roleLabel="DELIVERY_STAFF"
               roleTone="warning"
               navItems={[
-                { to: '/delivery', label: 'Active Queue', icon: <Truck className="h-4 w-4" />, end: true },
-                { to: '/delivery/history', label: 'Completed', icon: <Activity className="h-4 w-4" /> },
+                {
+                  to: '/delivery',
+                  label: 'Active Queue',
+                  icon: <Truck className="h-4 w-4" />,
+                  end: true,
+                },
+                {
+                  to: '/delivery/history',
+                  label: 'Completed',
+                  icon: <Activity className="h-4 w-4" />,
+                },
               ]}
             />
           }
@@ -122,7 +165,12 @@ export function AppRouter() {
           <Route index element={<DeliveryOverviewPage />} />
           <Route
             path="history"
-            element={<CustomerSectionPage title="Completed Deliveries" description="Proof of delivery archive" />}
+            element={
+              <CustomerSectionPage
+                title="Completed Deliveries"
+                description="Proof of delivery archive"
+              />
+            }
           />
         </Route>
 
@@ -135,10 +183,19 @@ export function AppRouter() {
               roleLabel="ADMIN"
               roleTone="danger"
               navItems={[
-                { to: '/admin', label: 'Overview', icon: <Shield className="h-4 w-4" />, end: true },
+                {
+                  to: '/admin',
+                  label: 'Overview',
+                  icon: <Shield className="h-4 w-4" />,
+                  end: true,
+                },
                 { to: '/admin/sellers', label: 'Sellers', icon: <Store className="h-4 w-4" /> },
                 { to: '/admin/users', label: 'Users & RBAC', icon: <Users className="h-4 w-4" /> },
-                { to: '/admin/settings', label: 'Settings', icon: <Settings className="h-4 w-4" /> },
+                {
+                  to: '/admin/settings',
+                  label: 'Settings',
+                  icon: <Settings className="h-4 w-4" />,
+                },
               ]}
             />
           }
@@ -146,16 +203,17 @@ export function AppRouter() {
           <Route index element={<AdminOverviewPage />} />
           <Route
             path="sellers"
-            element={<SellerSectionPage title="Seller Moderation" description="Approvals & compliance" />}
+            element={
+              <SellerSectionPage title="Seller Moderation" description="Approvals & compliance" />
+            }
           />
           <Route
             path="users"
-            element={<SellerSectionPage title="Users & RBAC" description="Role & permission governance" />}
+            element={
+              <SellerSectionPage title="Users & RBAC" description="Role & permission governance" />
+            }
           />
-          <Route
-            path="settings"
-            element={<AdminOverviewPage />}
-          />
+          <Route path="settings" element={<AdminOverviewPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

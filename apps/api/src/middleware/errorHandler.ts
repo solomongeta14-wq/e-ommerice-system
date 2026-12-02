@@ -44,12 +44,7 @@ export function notFoundHandler(req: Request, _res: Response, next: NextFunction
   );
 }
 
-export function errorHandler(
-  err: unknown,
-  req: Request,
-  res: Response,
-  _next: NextFunction,
-): void {
+export function errorHandler(err: unknown, req: Request, res: Response, _next: NextFunction): void {
   const requestId = typeof res.locals.requestId === 'string' ? res.locals.requestId : 'unknown';
 
   const isAppError = err instanceof AppError;

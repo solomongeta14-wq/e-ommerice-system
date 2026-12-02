@@ -18,11 +18,11 @@ export function SellerOverviewPage() {
         </p>
       </div>
 
-      <Card title="Shop Onboarding Preview" description="Accessible form controls prepared for Module 04">
-        <form
-          className="grid gap-4 sm:grid-cols-2"
-          onSubmit={(event) => event.preventDefault()}
-        >
+      <Card
+        title="Shop Onboarding Preview"
+        description="Accessible form controls prepared for Module 04"
+      >
+        <form className="grid gap-4 sm:grid-cols-2" onSubmit={(event) => event.preventDefault()}>
           <Input
             label="Proposed Shop Name"
             placeholder="Addis Tech Hub"
