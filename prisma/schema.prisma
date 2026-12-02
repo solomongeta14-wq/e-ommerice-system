@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum SettingValueType {
+  STRING
+  NUMBER
+  BOOLEAN
+  JSON
+}
+
+enum ModuleLifecycleStatus {
+  ACTIVE
+  PLANNED
+}
+
+model Role {
+  id          String           @id @default(cuid())
+  code        String           @unique @db.VarChar(40)
+  name        String           @db.VarChar(80)
+  description String           @db.VarChar(255)
+  isSystem    Boolean          @default(true)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  permissions RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          String           @id @default(cuid())
+  code        String           @unique @db.VarChar(80)
+  module      String           @db.VarChar(40)
+  description String           @db.VarChar(255)
+  createdAt   DateTime         @default(now())
+  roles       RolePermission[]
+
+  @@index([module])
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  grantedAt    DateTime   @default(now())
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model PlatformSetting {
+  id          String           @id @default(cuid())
+  key         String           @unique @db.VarChar(80)
+  value       String           @db.Text
+  valueType   SettingValueType @default(STRING)
+  category    String           @db.VarChar(40)
+  description String           @db.VarChar(255)
+  isPublic    Boolean          @default(false)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  @@index([category])
+  @@index([isPublic])
+  @@map("platform_settings")
+}
+
+model ModuleRegistry {
+  id           String                @id @default(cuid())
+  moduleNumber String                @unique @db.VarChar(10)
+  slug         String                @unique @db.VarChar(80)
+  name         String                @db.VarChar(120)
+  routePrefix  String                @db.VarChar(80)
+  status       ModuleLifecycleStatus @default(PLANNED)
+  version      String                @default("1.0.0") @db.VarChar(20)
+  updatedAt    DateTime              @updatedAt
+
+  @@map("module_registry")
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  actorUserId String?  @db.VarChar(64)
+  actorRole   String?  @db.VarChar(40)
+  action      String   @db.VarChar(80)
+  entityType  String   @db.VarChar(60)
+  entityId    String?  @db.VarChar(64)
+  requestId   String?  @db.VarChar(64)
+  ipAddress   String?  @db.VarChar(64)
+  metadata    Json?
+  createdAt   DateTime @default(now())
+
+  @@index([action])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
