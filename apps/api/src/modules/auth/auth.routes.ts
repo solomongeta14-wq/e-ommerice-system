@@ -23,107 +23,108 @@ import {
   authVerificationLimiter,
 } from '../../middleware/rateLimiters.js';
 import { validateRequest } from '../../middleware/validate.js';
+import { asyncHandler } from '../../utils/asyncHandler.js';
 import * as authController from './auth.controller.js';
 
 export const authRouter = Router();
 
-authRouter.get('/csrf', authController.getCsrfToken);
+authRouter.get('/csrf', asyncHandler(authController.getCsrfToken));
 
 authRouter.post(
   '/register',
   authRegisterLimiter,
   validateRequest({ body: registerSchema }),
-  authController.register,
+  asyncHandler(authController.register),
 );
 
 authRouter.post(
   '/login',
   authLoginLimiter,
   validateRequest({ body: loginSchema }),
-  authController.login,
+  asyncHandler(authController.login),
 );
 
 authRouter.post(
   '/mfa/verify-login',
   authLoginLimiter,
   validateRequest({ body: mfaLoginVerifySchema }),
-  authController.verifyMfaLogin,
+  asyncHandler(authController.verifyMfaLogin),
 );
 
-authRouter.post('/refresh', authController.refresh);
-authRouter.post('/logout', authenticate, authController.logout);
-authRouter.post('/logout-all', authenticate, authController.logoutAll);
+authRouter.post('/refresh', asyncHandler(authController.refresh));
+authRouter.post('/logout', authenticate, asyncHandler(authController.logout));
+authRouter.post('/logout-all', authenticate, asyncHandler(authController.logoutAll));
 
 authRouter.post(
   '/verify-contact',
   authVerificationLimiter,
   validateRequest({ body: verifyContactSchema }),
-  authController.verifyContact,
+  asyncHandler(authController.verifyContact),
 );
 
 authRouter.post(
   '/resend-verification',
   authVerificationLimiter,
   validateRequest({ body: resendVerificationSchema }),
-  authController.resendVerification,
+  asyncHandler(authController.resendVerification),
 );
 
 authRouter.post(
   '/forgot-password',
   authResetLimiter,
   validateRequest({ body: forgotPasswordSchema }),
-  authController.forgotPassword,
+  asyncHandler(authController.forgotPassword),
 );
 
 authRouter.post(
   '/reset-password',
   authResetLimiter,
   validateRequest({ body: resetPasswordSchema }),
-  authController.resetPassword,
+  asyncHandler(authController.resetPassword),
 );
 
 authRouter.post(
   '/invitations/accept',
   authRegisterLimiter,
   validateRequest({ body: acceptAdminInvitationSchema }),
-  authController.acceptAdminInvitation,
+  asyncHandler(authController.acceptAdminInvitation),
 );
 
-authRouter.get('/me', authenticate, authController.getMe);
+authRouter.get('/me', authenticate, asyncHandler(authController.getMe));
 
 authRouter.post(
   '/change-password',
   authenticate,
   validateRequest({ body: changePasswordSchema }),
-  authController.changePassword,
+  asyncHandler(authController.changePassword),
 );
 
-authRouter.get('/sessions', authenticate, authController.listSessions);
+authRouter.get('/sessions', authenticate, asyncHandler(authController.listSessions));
 authRouter.delete(
   '/sessions/:id',
   authenticate,
   validateRequest({ params: idParamSchema }),
-  authController.revokeSession,
+  asyncHandler(authController.revokeSession),
 );
 
-authRouter.post('/mfa/setup', authenticate, authController.setupMfa);
+authRouter.post('/mfa/setup', authenticate, asyncHandler(authController.setupMfa));
 authRouter.post(
   '/mfa/enable',
   authenticate,
   validateRequest({ body: mfaCodeSchema }),
-  authController.enableMfa,
+  asyncHandler(authController.enableMfa),
 );
 authRouter.post(
   '/mfa/disable',
   authenticate,
   validateRequest({ body: mfaDisableSchema }),
-  authController.disableMfa,
+  asyncHandler(authController.disableMfa),
 );
 
 authRouter.get(
   '/seller-application',
   authenticate,
-  authController.getMySellerApplication,
+  asyncHandler(authController.getMySellerApplication),
 );
 
 authRouter.post(
@@ -131,5 +132,5 @@ authRouter.post(
   authenticate,
   requirePermissions(PERMISSION_CODES.CUSTOMER_SELLER_APPLY),
   validateRequest({ body: sellerApplicationSchema }),
-  authController.applyForSeller,
+  asyncHandler(authController.applyForSeller),
 );

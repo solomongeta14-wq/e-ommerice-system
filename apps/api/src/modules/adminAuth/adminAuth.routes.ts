@@ -12,6 +12,7 @@ import {
 } from '@ecommerce/shared';
 import { authenticate, requirePermissions, requireRoles } from '../../middleware/auth.js';
 import { validateRequest } from '../../middleware/validate.js';
+import { asyncHandler } from '../../utils/asyncHandler.js';
 import * as adminAuthController from './adminAuth.controller.js';
 
 export const adminAuthRouter = Router();
@@ -23,7 +24,7 @@ adminAuthRouter.get(
   requireRoles('ADMIN', 'SUPER_ADMIN', 'SUPPORT_AGENT'),
   requirePermissions(PERMISSION_CODES.ADMIN_USERS_READ),
   validateRequest({ query: adminUsersQuerySchema }),
-  adminAuthController.listUsers,
+  asyncHandler(adminAuthController.listUsers),
 );
 
 adminAuthRouter.post(
@@ -31,7 +32,7 @@ adminAuthRouter.post(
   requireRoles('ADMIN', 'SUPER_ADMIN'),
   requirePermissions(PERMISSION_CODES.ADMIN_USERS_MANAGE),
   validateRequest({ params: idParamSchema, body: suspendUserSchema }),
-  adminAuthController.suspendUser,
+  asyncHandler(adminAuthController.suspendUser),
 );
 
 adminAuthRouter.post(
@@ -39,7 +40,7 @@ adminAuthRouter.post(
   requireRoles('ADMIN', 'SUPER_ADMIN'),
   requirePermissions(PERMISSION_CODES.ADMIN_USERS_MANAGE),
   validateRequest({ params: idParamSchema, body: reactivateUserSchema }),
-  adminAuthController.reactivateUser,
+  asyncHandler(adminAuthController.reactivateUser),
 );
 
 adminAuthRouter.post(
@@ -47,7 +48,7 @@ adminAuthRouter.post(
   requireRoles('ADMIN', 'SUPER_ADMIN'),
   requirePermissions(PERMISSION_CODES.ADMIN_USERS_MANAGE),
   validateRequest({ params: idParamSchema }),
-  adminAuthController.revokeUserSessions,
+  asyncHandler(adminAuthController.revokeUserSessions),
 );
 
 adminAuthRouter.get(
@@ -55,7 +56,7 @@ adminAuthRouter.get(
   requireRoles('ADMIN', 'SUPER_ADMIN'),
   requirePermissions(PERMISSION_CODES.ADMIN_SELLERS_REVIEW),
   validateRequest({ query: adminSellerApplicationsQuerySchema }),
-  adminAuthController.listSellerApplications,
+  asyncHandler(adminAuthController.listSellerApplications),
 );
 
 adminAuthRouter.post(
@@ -63,7 +64,7 @@ adminAuthRouter.post(
   requireRoles('ADMIN', 'SUPER_ADMIN'),
   requirePermissions(PERMISSION_CODES.ADMIN_SELLERS_REVIEW),
   validateRequest({ params: idParamSchema, body: reviewSellerApplicationSchema }),
-  adminAuthController.reviewSellerApplication,
+  asyncHandler(adminAuthController.reviewSellerApplication),
 );
 
 adminAuthRouter.get(
@@ -71,7 +72,7 @@ adminAuthRouter.get(
   requireRoles('SUPER_ADMIN'),
   requirePermissions(PERMISSION_CODES.ADMIN_INVITATIONS_MANAGE),
   validateRequest({ query: paginationQuerySchema }),
-  adminAuthController.listAdminInvitations,
+  asyncHandler(adminAuthController.listAdminInvitations),
 );
 
 adminAuthRouter.post(
@@ -79,7 +80,7 @@ adminAuthRouter.post(
   requireRoles('SUPER_ADMIN'),
   requirePermissions(PERMISSION_CODES.ADMIN_INVITATIONS_MANAGE),
   validateRequest({ body: createAdminInvitationSchema }),
-  adminAuthController.createAdminInvitation,
+  asyncHandler(adminAuthController.createAdminInvitation),
 );
 
 adminAuthRouter.post(
@@ -87,5 +88,5 @@ adminAuthRouter.post(
   requireRoles('SUPER_ADMIN'),
   requirePermissions(PERMISSION_CODES.ADMIN_INVITATIONS_MANAGE),
   validateRequest({ params: idParamSchema }),
-  adminAuthController.revokeAdminInvitation,
+  asyncHandler(adminAuthController.revokeAdminInvitation),
 );
