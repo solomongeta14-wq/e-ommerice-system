@@ -1,20 +1,27 @@
 import { useState } from 'react';
-import { Card } from '@/components/ui/Card';
-import { EmptyState } from '@/components/ui/States';
-import { Input } from '@/components/ui/Input';
+import { SellerOnboardingCard } from '@/components/auth/SellerOnboardingCard';
 import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { Input } from '@/components/ui/Input';
+import { EmptyState } from '@/components/ui/States';
+import { useAuth } from '@/contexts/AuthContext';
 
 export function CustomerOverviewPage() {
+  const { user } = useAuth();
   const [orderLookup, setOrderLookup] = useState('');
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Customer Workspace</h1>
+        <h1 className="text-2xl font-bold text-slate-900">
+          {user ? `Welcome, ${user.fullName}` : 'Customer Workspace'}
+        </h1>
         <p className="text-sm text-slate-600">
-          Shell ready for customer profile, saved addresses, cart, wishlist, and order tracking.
+          Manage your account security, seller onboarding application, wishlist, and order tracking.
         </p>
       </div>
+
+      <SellerOnboardingCard />
 
       <Card title="Quick Order Lookup" description="Accessible form control pattern for Module 08">
         <form
@@ -38,7 +45,7 @@ export function CustomerOverviewPage() {
 
       <EmptyState
         title="No customer orders yet"
-        description="Authentication (Module 02) and Checkout (Module 08) will populate your live order history here."
+        description="Checkout (Module 08) will populate your live multi-vendor order history here."
       />
     </div>
   );
