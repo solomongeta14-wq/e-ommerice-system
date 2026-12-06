@@ -7,14 +7,16 @@ import {
   type paginationQuerySchema,
 } from '@ecommerce/shared';
 import type { z } from 'zod';
-import { sendPaginated, sendSuccess } from '../../utils/apiResponse.js';
+import { buildPaginationMeta, sendSuccess } from '../../utils/apiResponse.js';
 import type { RequestMetadata } from '../auth/auth.service.js';
 import { adminAuthService } from './adminAuth.service.js';
 
 function getRequestMetadata(req: Request, res: Response): RequestMetadata {
   const requestId = typeof res.locals.requestId === 'string' ? res.locals.requestId : 'unknown';
   const forwarded = req.header('x-forwarded-for');
-  const ipAddress = forwarded ? (forwarded.split(',')[0]?.trim() ?? req.ip ?? null) : (req.ip ?? null);
+  const ipAddress = forwarded
+    ? (forwarded.split(',')[0]?.trim() ?? req.ip ?? null)
+    : (req.ip ?? null);
   const userAgent = req.header('user-agent')?.slice(0, 250) ?? null;
   return { requestId, ipAddress, userAgent };
 }
@@ -22,7 +24,12 @@ function getRequestMetadata(req: Request, res: Response): RequestMetadata {
 export async function listUsers(req: Request, res: Response): Promise<void> {
   const query = req.query as unknown as z.infer<typeof adminUsersQuerySchema>;
   const result = await adminAuthService.listUsers(query);
-  sendPaginated(res, result.items, { page: query.page, limit: query.limit, totalItems: result.total });
+  sendSuccess(
+    res,
+    result.items,
+    HTTP_STATUS.OK,
+    buildPaginationMeta(query.page, query.limit, result.total),
+  );
 }
 
 export async function suspendUser(req: Request, res: Response): Promise<void> {
@@ -60,7 +67,12 @@ export async function revokeUserSessions(req: Request, res: Response): Promise<v
 export async function listSellerApplications(req: Request, res: Response): Promise<void> {
   const query = req.query as unknown as z.infer<typeof adminSellerApplicationsQuerySchema>;
   const result = await adminAuthService.listSellerApplications(query);
-  sendPaginated(res, result.items, { page: query.page, limit: query.limit, totalItems: result.total });
+  sendSuccess(
+    res,
+    result.items,
+    HTTP_STATUS.OK,
+    buildPaginationMeta(query.page, query.limit, result.total),
+  );
 }
 
 export async function reviewSellerApplication(req: Request, res: Response): Promise<void> {
@@ -86,7 +98,7 @@ export async function createAdminInvitation(req: Request, res: Response): Promis
 export async function listAdminInvitations(req: Request, res: Response): Promise<void> {
   const { page, limit } = req.query as unknown as z.infer<typeof paginationQuerySchema>;
   const result = await adminAuthService.listAdminInvitations(page, limit);
-  sendPaginated(res, result.items, { page, limit, totalItems: result.total });
+  sendSuccess(res, result.items, HTTP_STATUS.OK, buildPaginationMeta(page, limit, result.total));
 }
 
 export async function revokeAdminInvitation(req: Request, res: Response): Promise<void> {
