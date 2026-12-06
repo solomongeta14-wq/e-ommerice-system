@@ -51,9 +51,6 @@ export function decryptSecret(payload: string): string {
   const key = Buffer.from(env.mfaEncryptionKeyHex, 'hex');
   const decipher = crypto.createDecipheriv('aes-256-gcm', key, Buffer.from(ivHex, 'hex'));
   decipher.setAuthTag(Buffer.from(tagHex, 'hex'));
-  const decrypted = Buffer.concat([
-    decipher.update(Buffer.from(dataHex, 'hex')),
-    decipher.final(),
-  ]);
+  const decrypted = Buffer.concat([decipher.update(Buffer.from(dataHex, 'hex')), decipher.final()]);
   return decrypted.toString('utf8');
 }

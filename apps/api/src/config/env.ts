@@ -75,18 +75,23 @@ export function loadConfig(rawEnv: NodeJS.ProcessEnv = process.env): AppConfig {
 
   const jwtAccessSecret = data.JWT_ACCESS_SECRET || (isProduction ? '' : DEV_JWT_ACCESS_FALLBACK);
   const jwtMfaSecret = data.JWT_MFA_SECRET || (isProduction ? '' : DEV_JWT_MFA_FALLBACK);
-  const mfaEncryptionKeyHex =
-    data.MFA_ENCRYPTION_KEY || (isProduction ? '' : DEV_MFA_KEY_FALLBACK);
+  const mfaEncryptionKeyHex = data.MFA_ENCRYPTION_KEY || (isProduction ? '' : DEV_MFA_KEY_FALLBACK);
 
   if (isProduction) {
     if (jwtAccessSecret.length < 32 || jwtAccessSecret.includes('change_me')) {
-      throw new Error('Invalid environment configuration: JWT_ACCESS_SECRET must be >= 32 chars in production');
+      throw new Error(
+        'Invalid environment configuration: JWT_ACCESS_SECRET must be >= 32 chars in production',
+      );
     }
     if (jwtMfaSecret.length < 32 || jwtMfaSecret.includes('change_me')) {
-      throw new Error('Invalid environment configuration: JWT_MFA_SECRET must be >= 32 chars in production');
+      throw new Error(
+        'Invalid environment configuration: JWT_MFA_SECRET must be >= 32 chars in production',
+      );
     }
     if (!/^[0-9a-fA-F]{64}$/.test(mfaEncryptionKeyHex)) {
-      throw new Error('Invalid environment configuration: MFA_ENCRYPTION_KEY must be a 64-char hex string in production');
+      throw new Error(
+        'Invalid environment configuration: MFA_ENCRYPTION_KEY must be a 64-char hex string in production',
+      );
     }
   }
 

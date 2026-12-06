@@ -40,7 +40,11 @@ function extractAccessToken(req: Request): string | null {
  * Verifies the short-lived JWT, ensures the backing DB session is active,
  * and validates live account status and tokenVersion against MySQL.
  */
-export async function authenticate(req: Request, _res: Response, next: NextFunction): Promise<void> {
+export async function authenticate(
+  req: Request,
+  _res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const token = extractAccessToken(req);
     if (!token) {

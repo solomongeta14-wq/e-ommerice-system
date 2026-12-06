@@ -18,8 +18,7 @@ export function createAuthRateLimiter(options?: {
         success: false,
         error: {
           code: ERROR_CODES.RATE_LIMIT_EXCEEDED,
-          message:
-            options?.message ?? 'Too many authentication attempts. Please try again later.',
+          message: options?.message ?? 'Too many authentication attempts. Please try again later.',
         },
         meta: {
           requestId,
