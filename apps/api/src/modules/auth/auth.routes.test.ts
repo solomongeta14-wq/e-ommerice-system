@@ -1,6 +1,8 @@
+import jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createApp } from '../../app.js';
+import { env } from '../../config/env.js';
 import { hashPassword, sha256Hex, encryptSecret } from '../../utils/crypto.js';
 import { signAccessToken, signMfaChallengeToken } from '../../utils/jwt.js';
 import { generateTotpCode, generateTotpSecret } from '../../utils/totp.js';
@@ -314,5 +316,132 @@ describe('Module 02 /api/v1/auth routes', () => {
     expect(res.status).toBe(201);
     expect(res.body.data.application.status).toBe('PENDING');
     expect(res.body.data.application.contactPhone).toBe('+251911223344');
+  });
+
+  it('blocks suspended users from starting new authenticated sessions', async () => {
+    const passwordHash = await hashPassword('Password!2026');
+    const suspendedUser = makeHydratedUser({
+      passwordHash,
+      status: 'SUSPENDED',
+      suspensionReason: 'Policy violation',
+    });
+
+    vi.spyOn(authRepository, 'findUserByIdentifier').mockResolvedValueOnce(suspendedUser);
+
+    const res = await request(app).post('/api/v1/auth/login').send({
+      identifier: 'abebe@example.com',
+      password: 'Password!2026',
+    });
+
+    expect(res.status).toBe(403);
+    expect(res.body.error.code).toBe('ACCOUNT_SUSPENDED');
+    expect(res.headers['set-cookie']).toBeUndefined();
+  });
+
+  it('rejects expired JWTs and expired backing database sessions on /api/v1/auth/me', async () => {
+    const expiredJwt = jwt.sign(
+      {
+        sub: 'user_cust_1',
+        sid: 'sess_1',
+        tv: 1,
+        roles: ['CUSTOMER'],
+        purpose: 'access',
+      },
+      env.jwtAccessSecret,
+      { expiresIn: -10, issuer: env.serviceName },
+    );
+
+    const expiredJwtRes = await request(app)
+      .get('/api/v1/auth/me')
+      .set('Authorization', `Bearer ${expiredJwt}`);
+
+    expect(expiredJwtRes.status).toBe(401);
+    expect(expiredJwtRes.body.error.code).toBe('TOKEN_EXPIRED');
+
+    const user = makeHydratedUser();
+    const validJwt = signAccessToken({
+      userId: user.id,
+      sessionId: 'sess_expired_db',
+      tokenVersion: 1,
+      roles: ['CUSTOMER'],
+    });
+
+    vi.spyOn(authRepository, 'findAuthContextByUserAndSession').mockResolvedValueOnce({
+      user,
+      session: {
+        id: 'sess_expired_db',
+        userId: user.id,
+        refreshTokenHash: 'h',
+        tokenFamilyId: 'fam',
+        userAgent: null,
+        ipAddress: null,
+        expiresAt: new Date(Date.now() - 60_000),
+        lastActiveAt: new Date(),
+        revokedAt: null,
+        revokedReason: null,
+        createdAt: new Date(),
+      },
+    });
+
+    const expiredSessionRes = await request(app)
+      .get('/api/v1/auth/me')
+      .set('Authorization', `Bearer ${validJwt}`);
+
+    expect(expiredSessionRes.status).toBe(401);
+    expect(expiredSessionRes.body.error.code).toBe('SESSION_REVOKED');
+  });
+
+  it('returns generic forgot-password response and rejects invalid/expired reset tokens', async () => {
+    vi.spyOn(authRepository, 'findUserByIdentifier').mockResolvedValueOnce(null);
+
+    const unknownForgotRes = await request(app).post('/api/v1/auth/forgot-password').send({
+      identifier: 'nonexistent@example.com',
+    });
+
+    expect(unknownForgotRes.status).toBe(200);
+    expect(unknownForgotRes.body.data.message).toContain('If an account matches');
+    expect(unknownForgotRes.body.data.resetTokenPreview).toBeUndefined();
+
+    vi.spyOn(authRepository, 'consumePasswordResetToken').mockResolvedValueOnce({
+      status: 'USED',
+    });
+    const usedResetRes = await request(app).post('/api/v1/auth/reset-password').send({
+      token: 'used_reset_token_value_123456',
+      newPassword: 'NewStrongPass!2026',
+    });
+    expect(usedResetRes.status).toBe(400);
+    expect(usedResetRes.body.error.code).toBe('INVALID_TOKEN');
+
+    vi.spyOn(authRepository, 'consumePasswordResetToken').mockResolvedValueOnce({
+      status: 'EXPIRED',
+    });
+    const expiredResetRes = await request(app).post('/api/v1/auth/reset-password').send({
+      token: 'expired_reset_token_value_123',
+      newPassword: 'NewStrongPass!2026',
+    });
+    expect(expiredResetRes.status).toBe(400);
+    expect(expiredResetRes.body.error.code).toBe('TOKEN_EXPIRED');
+  });
+
+  it('enforces rate limiting on password recovery endpoint after exceeding max attempts', async () => {
+    vi.spyOn(authRepository, 'findUserByIdentifier').mockResolvedValue(null);
+
+    let lastStatus = 200;
+    let lastCode = '';
+    for (let attempt = 0; attempt <= env.authRateLimitMax; attempt++) {
+      const res = await request(app)
+        .post('/api/v1/auth/forgot-password')
+        .send({
+          identifier: `nobody${attempt}@example.com`,
+        });
+      lastStatus = res.status;
+      lastCode = res.body?.error?.code ?? '';
+      if (lastStatus === 429) {
+        break;
+      }
+    }
+
+    expect(lastStatus).toBe(429);
+    expect(lastCode).toBe('RATE_LIMIT_EXCEEDED');
   });
 });
