@@ -338,10 +338,7 @@ export class AuthRepository {
     });
   }
 
-  public async consumePasswordResetToken(input: {
-    tokenHash: string;
-    newPasswordHash: string;
-  }) {
+  public async consumePasswordResetToken(input: { tokenHash: string; newPasswordHash: string }) {
     return prisma.$transaction(async (tx) => {
       const record = await tx.passwordResetToken.findUnique({
         where: { tokenHash: input.tokenHash },

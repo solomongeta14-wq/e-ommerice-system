@@ -483,8 +483,7 @@ export class AuthService {
       return { message: genericMessage };
     }
 
-    const rawToken =
-      input.channel === 'EMAIL' ? generateOpaqueToken(24) : generateNumericCode(6);
+    const rawToken = input.channel === 'EMAIL' ? generateOpaqueToken(24) : generateNumericCode(6);
     const expiresAt = new Date(Date.now() + env.verificationTokenTtlMinutes * 60 * 1000);
 
     await this.repository.replaceVerificationToken({
@@ -775,7 +774,8 @@ export class AuthService {
       throw new AppError({
         statusCode: HTTP_STATUS.FORBIDDEN,
         code: ERROR_CODES.FORBIDDEN,
-        message: 'Platform security policy requires MFA to remain enabled for administrator accounts.',
+        message:
+          'Platform security policy requires MFA to remain enabled for administrator accounts.',
       });
     }
 

@@ -13,7 +13,9 @@ import { authService, type RequestMetadata } from './auth.service.js';
 function getRequestMetadata(req: Request, res: Response): RequestMetadata {
   const requestId = typeof res.locals.requestId === 'string' ? res.locals.requestId : 'unknown';
   const forwarded = req.header('x-forwarded-for');
-  const ipAddress = forwarded ? (forwarded.split(',')[0]?.trim() ?? req.ip ?? null) : (req.ip ?? null);
+  const ipAddress = forwarded
+    ? (forwarded.split(',')[0]?.trim() ?? req.ip ?? null)
+    : (req.ip ?? null);
   const userAgent = req.header('user-agent')?.slice(0, 250) ?? null;
   return { requestId, ipAddress, userAgent };
 }

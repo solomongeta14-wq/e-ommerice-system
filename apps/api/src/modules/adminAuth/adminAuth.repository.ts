@@ -308,10 +308,7 @@ export class AdminAuthRepository {
         data: {
           actorUserId: input.reviewerUserId,
           actorRole: input.actorRole,
-          action:
-            input.decision === 'APPROVED'
-              ? 'ADMIN_SELLER_APPROVED'
-              : 'ADMIN_SELLER_REJECTED',
+          action: input.decision === 'APPROVED' ? 'ADMIN_SELLER_APPROVED' : 'ADMIN_SELLER_REJECTED',
           entityType: 'SellerProfile',
           entityId: input.applicationId,
           requestId: input.requestId,
