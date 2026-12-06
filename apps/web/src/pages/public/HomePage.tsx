@@ -127,29 +127,36 @@ export function HomePage() {
       <section className="rounded-2xl bg-gradient-to-br from-slate-900 via-brand-900 to-brand-700 px-6 py-10 text-white shadow-md sm:px-10">
         <div className="max-w-3xl space-y-4">
           <Badge tone="info" className="border-white/20 bg-white/10 text-white">
-            Module 01 · Project Foundation &amp; Architecture
+            Module 02 · Authentication, RBAC &amp; Portal Security
           </Badge>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
             Multi-Vendor E-Commerce Platform
           </h1>
           <p className="text-base text-slate-200 sm:text-lg">
-            Production-ready monorepo foundation featuring isolated public, customer, seller,
-            delivery, and admin workspaces backed by Express, MySQL, and Prisma ORM.
+            Production-ready monorepo featuring isolated public, customer, seller, delivery, and
+            admin workspaces with HttpOnly cookie auth, TOTP MFA, CSRF protection, and RBAC.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
-              to="/docs"
+              to="/auth/login"
               className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-100"
+            >
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+              Sign In / Portal Access
+            </Link>
+            <Link
+              to="/auth/register"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/20"
+            >
+              <User className="h-4 w-4" aria-hidden="true" />
+              Create Customer Account
+            </Link>
+            <Link
+              to="/docs"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/20"
             >
               <Layers className="h-4 w-4" aria-hidden="true" />
               Explore Architecture &amp; API
-            </Link>
-            <Link
-              to="/seller"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/20"
-            >
-              <ShoppingBag className="h-4 w-4" aria-hidden="true" />
-              Open Seller Center
             </Link>
           </div>
         </div>

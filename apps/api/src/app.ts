@@ -1,9 +1,11 @@
+import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express, { type Express } from 'express';
 import rateLimit from 'express-rate-limit';
 import helmet from 'helmet';
 import { ERROR_CODES, HTTP_STATUS } from '@ecommerce/shared';
 import { env } from './config/env.js';
+import { csrfProtectionMiddleware } from './middleware/csrf.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { requestIdMiddleware } from './middleware/requestId.js';
 import { requestLoggerMiddleware } from './middleware/requestLogger.js';
@@ -46,8 +48,10 @@ export function createApp(): Express {
     }),
   );
 
+  app.use(cookieParser());
   app.use(express.json({ limit: '1mb' }));
   app.use(express.urlencoded({ extended: true, limit: '1mb' }));
+  app.use(csrfProtectionMiddleware);
 
   app.use(env.apiPrefix, v1Router);
 

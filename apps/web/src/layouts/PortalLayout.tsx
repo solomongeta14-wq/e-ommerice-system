@@ -1,7 +1,9 @@
 import { useState, type ReactNode } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
-import { ArrowLeft, Menu, X } from 'lucide-react';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { ArrowLeft, LogOut, Menu, ShieldAlert, X } from 'lucide-react';
 import { Badge, type BadgeTone } from '@/components/ui/Badge';
+import { Button } from '@/components/ui/Button';
+import { useAuth } from '@/contexts/AuthContext';
 
 export interface PortalNavItem {
   to: string;
@@ -15,6 +17,7 @@ export interface PortalLayoutProps {
   roleLabel: string;
   roleTone?: BadgeTone;
   navItems: PortalNavItem[];
+  securityPath?: string;
 }
 
 export function PortalLayout({
@@ -22,8 +25,16 @@ export function PortalLayout({
   roleLabel,
   roleTone = 'info',
   navItems,
+  securityPath,
 }: PortalLayoutProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const { user, signOut } = useAuth();
+  const navigate = useNavigate();
+
+  const handleSignOut = async () => {
+    await signOut();
+    navigate('/auth/login', { replace: true });
+  };
 
   const renderLinks = (onNavigate?: () => void) =>
     navItems.map((item) => (
@@ -57,7 +68,7 @@ export function PortalLayout({
       </a>
 
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -72,20 +83,33 @@ export function PortalLayout({
             <Badge tone={roleTone}>{roleLabel}</Badge>
           </div>
 
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 sm:text-sm"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Storefront
-          </Link>
+          <div className="flex items-center gap-2">
+            {user && (
+              <span className="hidden text-xs font-medium text-slate-600 md:inline">
+                {user.fullName}
+              </span>
+            )}
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 sm:text-sm"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              Storefront
+            </Link>
+            {user && (
+              <Button size="sm" variant="outline" onClick={() => void handleSignOut()}>
+                <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="hidden sm:inline">Sign Out</span>
+              </Button>
+            )}
+          </div>
         </div>
       </header>
 
       <div className="mx-auto flex w-full max-w-7xl flex-1 gap-6 px-4 py-6 sm:px-6 lg:px-8">
         <aside
           aria-label={`${portalTitle} sidebar`}
-          className="hidden w-60 shrink-0 flex-col gap-1 rounded-xl border border-slate-200 bg-white p-3 self-start lg:flex"
+          className="hidden w-60 shrink-0 flex-col gap-1 self-start rounded-xl border border-slate-200 bg-white p-3 lg:flex"
         >
           {renderLinks()}
         </aside>
@@ -117,6 +141,25 @@ export function PortalLayout({
         )}
 
         <main id="portal-main" className="min-w-0 flex-1 space-y-6">
+          {user?.mfaRequired && !user.mfaEnabled && (
+            <div
+              role="alert"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950"
+            >
+              <div className="flex items-center gap-2">
+                <ShieldAlert className="h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+                <span>
+                  Platform policy requires TOTP MFA for your administrator role. Please enroll an
+                  authenticator app.
+                </span>
+              </div>
+              {securityPath && (
+                <Link to={securityPath} className="font-semibold underline hover:text-amber-800">
+                  Setup MFA Now &rarr;
+                </Link>
+              )}
+            </div>
+          )}
           <Outlet />
         </main>
       </div>

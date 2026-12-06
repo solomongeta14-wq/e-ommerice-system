@@ -14,7 +14,7 @@
 | :-- | :----------------------------------------------- | :---------------------------- |
 | 00  | Master Project Blueprint & Sprint 0 Deliverables | Included in M01               |
 | 01  | Project Foundation and Architecture              | Complete                      |
-| 02  | Authentication and Authorization                 | Planned                       |
+| 02  | Authentication and Authorization                 | Complete                      |
 | 03  | Admin Dashboard and Platform Management          | Planned                       |
 | 04  | Seller Onboarding and Shop Management            | Planned                       |
 | 05  | Product Catalog and Category Management          | Planned                       |

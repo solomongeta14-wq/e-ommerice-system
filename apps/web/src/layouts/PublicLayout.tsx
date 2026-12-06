@@ -1,7 +1,10 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
-import { Menu, ShieldCheck, ShoppingBag, Store, Truck, User, X } from 'lucide-react';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { LogOut, Menu, ShieldCheck, ShoppingBag, Store, Truck, User, X } from 'lucide-react';
+import { Badge } from '@/components/ui/Badge';
+import { Button } from '@/components/ui/Button';
 import { webEnv } from '@/config/env';
+import { getDefaultPortalPath, useAuth } from '@/contexts/AuthContext';
 
 const PUBLIC_LINKS = [
   { to: '/', label: 'Storefront' },
@@ -14,6 +17,14 @@ const PUBLIC_LINKS = [
 
 export function PublicLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { user, signOut } = useAuth();
+  const navigate = useNavigate();
+
+  const handleSignOut = async () => {
+    await signOut();
+    setMobileMenuOpen(false);
+    navigate('/');
+  };
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
@@ -56,9 +67,41 @@ export function PublicLayout() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <span className="hidden rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600 sm:inline-flex">
+            <span className="hidden rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600 xl:inline-flex">
               {webEnv.defaultCurrency}
             </span>
+
+            {user ? (
+              <div className="hidden items-center gap-2 sm:flex">
+                <Link
+                  to={getDefaultPortalPath(user)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-100"
+                >
+                  <span>{user.fullName}</span>
+                  <Badge tone="info">{user.roles[0] ?? 'USER'}</Badge>
+                </Link>
+                <Button size="sm" variant="outline" onClick={() => void handleSignOut()}>
+                  <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                  Sign Out
+                </Button>
+              </div>
+            ) : (
+              <div className="hidden items-center gap-2 sm:flex">
+                <Link
+                  to="/auth/login"
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-50 sm:text-sm"
+                >
+                  Sign In
+                </Link>
+                <Link
+                  to="/auth/register"
+                  className="rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700 sm:text-sm"
+                >
+                  Register
+                </Link>
+              </div>
+            )}
+
             <button
               type="button"
               className="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-100 lg:hidden"
@@ -92,6 +135,39 @@ export function PublicLayout() {
                   {item.label}
                 </NavLink>
               ))}
+              <div className="mt-2 flex flex-wrap gap-2 border-t border-slate-100 pt-2">
+                {user ? (
+                  <>
+                    <Link
+                      to={getDefaultPortalPath(user)}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-800"
+                    >
+                      My Workspace ({user.fullName})
+                    </Link>
+                    <Button size="sm" variant="outline" onClick={() => void handleSignOut()}>
+                      Sign Out
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Link
+                      to="/auth/login"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-800"
+                    >
+                      Sign In
+                    </Link>
+                    <Link
+                      to="/auth/register"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white"
+                    >
+                      Register
+                    </Link>
+                  </>
+                )}
+              </div>
             </div>
           </nav>
         )}
@@ -105,7 +181,7 @@ export function PublicLayout() {
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-4">
             <span className="font-semibold text-slate-800">{webEnv.appName}</span>
-            <span>Module 01 Foundation</span>
+            <span>Module 02 Auth &amp; RBAC</span>
             <span>Currency: {webEnv.defaultCurrency}</span>
           </div>
           <div className="flex flex-wrap items-center gap-4">
